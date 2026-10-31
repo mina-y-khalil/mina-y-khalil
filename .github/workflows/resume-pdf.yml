@@ -27,12 +27,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install headless Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.50.1
-          npx playwright install --with-deps chromium
+      # only the Playwright library: it drives the Google Chrome already on the runner (no browser download)
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright-core@1.50.1
 
       - name: Render the PDF
+        timeout-minutes: 3
         run: node .github/scripts/resume-pdf.mjs
 
       - name: Commit it if it changed
