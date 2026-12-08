@@ -1,89 +1,121 @@
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=28&pause=1000&color=9D95FF&center=true&vCenter=true&width=600&lines=Hi%2C+I'm+Mina+Khalil;Full-Stack+Software+Engineer;Python+%7C+React+%7C+Flask+%7C+Node.js" alt="Typing SVG" />
+<a href="https://mina-y-khalil.github.io/mina-y-khalil/">
+  <img src="assets/img/readme-banner.svg" alt="Mina Khalil, Full-Stack Software Engineer" width="100%" />
+</a>
+
+# Hi, I'm Mina 👋
+
+**Full-stack software engineer in the San Francisco Bay Area.** I build and ship production web apps end to end with Next.js, TypeScript and Python, and I bring 12+ years of accounting and data work with me, so I build software that businesses actually run on.
+
+[Portfolio](https://mina-y-khalil.github.io/mina-y-khalil/) · [LinkedIn](https://linkedin.com/in/mina-y-khalil) · [Email](mailto:mina.y.khalil90@gmail.com)
+
+---
+
+## 🚀 What I'm building now
+
+**[Redeem Innovations](https://redeem-innovations.com/)**: an online print shop and business site  
+Rebuilt from WordPress / WooCommerce into a custom Next.js app: 67 products with 28 custom option forms, Stripe payments with automatic California sales tax, live UPS / USPS rates and labels, gift cards, an admin dashboard and an installable app.  
+`Next.js` `TypeScript` `Stripe` `Shippo` `Upstash Redis` `Cloudflare R2` `Vercel`
+
+**[Redeem Service](https://redeem-service.com/)**: a bilingual Coptic Orthodox platform (English / Arabic)  
+30,000+ pages with full right-to-left support, accounts with two-step sign-in and Google / Microsoft / Apple login, an admin dashboard, offline reading and push notifications, and 15+ tools for people who serve in the Church.  
+`Next.js` `TypeScript` `Upstash Redis` `Web Push` `PWA` `Vercel`
+
+**[Liftfolio](https://liftfolio.vercel.app/en)**: gym programs as a fast, bilingual web app  
+Weekly splits with rotating workouts, 870+ exercise photos, a built-in rest timer and session time estimates. Statically generated, so it opens instantly.  
+`Next.js` `TypeScript` `Tailwind CSS` `sharp`
+
+<sub>🔒 These three are in private repositories, so the live sites are the demo. More detail on each in my [portfolio](https://mina-y-khalil.github.io/mina-y-khalil/#portfolio).</sub>
+
+## 🤖 How I build
+
+- **AI as a pair programmer, not autopilot.** I work with Claude Code day to day for planning, writing and reviewing code, and I stay the engineer who decides what ships.
+- **Guardrails that run themselves.** My production apps check the privacy policy, SEO and links on every build, back up nightly with encryption, and use GitHub Actions for the busywork. This very repo regenerates my resume PDF on every change.
+- **Migrations without losing anything.** Both Redeem sites moved off WordPress with every old address redirected, so search traffic carried over.
+
+## 🧰 Stack
+
+**Languages**
+<p>
+  <img src="assets/img/stack/python.svg" width="64" alt="Python" title="Python" />
+  <img src="assets/img/stack/typescript.svg" width="64" alt="TypeScript" title="TypeScript" />
+  <img src="assets/img/stack/javascript.svg" width="64" alt="JavaScript" title="JavaScript" />
 </p>
 
-## About Me
-
-Full-Stack Software Engineer with 12+ years of accounting and data experience. I build scalable web applications with clean UX, robust APIs, and maintainable architecture. Based in San Francisco Bay Area.
-
-- 🔧 Building full-stack apps with React, Flask, Node.js, and PostgreSQL
-- 🏆 2025 Recognition Award — Northgate Environmental Management
-- 🎓 App Academy (Software Engineering) · Bachelor's in Accounting · PGDip in Global Business
-- 📜 [Google IT Support — Professional Certificate](https://www.coursera.org/account/accomplishments/specialization/certificate/A8TUJDFZGXNX)
-
-## Tech Stack
-
-<p align="center">
-  <!-- Languages -->
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <!-- Back-end -->
-  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" />
-  <!-- Front-end -->
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux&logoColor=white" />
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" />
-  <!-- Data -->
-  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLAlchemy-646464?style=for-the-badge&logo=sqlalchemy&logoColor=red" />
-  <img src="https://img.shields.io/badge/Sequelize-3E76A2?style=for-the-badge&logo=sequelize&logoColor=white" />
-  <!-- DevOps -->
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Render-00979D?style=for-the-badge&logo=render&logoColor=white" />
-  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" />
-  <!-- Design -->
-  <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" />
-  <img src="https://img.shields.io/badge/Adobe%20Photoshop-31A8FF?style=for-the-badge&logo=adobephotoshop&logoColor=white" />
-  <img src="https://img.shields.io/badge/Adobe%20Illustrator-FF9A00?style=for-the-badge&logo=adobeillustrator&logoColor=white" />
-  <!-- AI-assisted dev -->
-  <img src="https://img.shields.io/badge/Claude_Code-191919?style=for-the-badge&logo=anthropic&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenAI_Codex-412991?style=for-the-badge&logo=openai&logoColor=white" />
+**Frontend**
+<p>
+  <img src="assets/img/stack/nextdotjs.svg" width="64" alt="Next.js" title="Next.js" />
+  <img src="assets/img/stack/react.svg" width="64" alt="React" title="React" />
+  <img src="assets/img/stack/tailwindcss.svg" width="64" alt="Tailwind CSS" title="Tailwind CSS" />
+  <img src="assets/img/stack/redux.svg" width="64" alt="Redux" title="Redux" />
 </p>
 
-## Featured Projects
-
-| Project | Description | Stack |
-|---------|-------------|-------|
-| [RedeemBooks](https://github.com/mina-y-khalil/redeembooks-accounting-app) | Full-stack accounting platform for vendors, invoices, and payments | Python, Flask, React, Redux, SQLAlchemy |
-| [Pintrix](https://github.com/mina-y-khalil/Pintrix---Fullstack) | Pinterest-inspired app with boards, pins, comments, and favorites | Python, Flask, React, Redux, SQLAlchemy |
-| [Windbnb](https://github.com/mina-y-khalil/Windbnb---Fullstack) | Airbnb-style booking platform with listings, reviews, and ratings | JavaScript, Express, React, Redux, SQLite |
-
-Check out my [portfolio](https://mina-y-khalil.github.io/mina-y-khalil/) for client work and live demos.
-
-## GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mina-y-khalil&theme=midnight-purple&hide_border=true&ring=9D95FF&fire=9D95FF&currStreakLabel=9D95FF" alt="GitHub Streak" />
+**Backend & data**
+<p>
+  <img src="assets/img/stack/flask.svg" width="64" alt="Flask" title="Flask" />
+  <img src="assets/img/stack/django.svg" width="64" alt="Django" title="Django" />
+  <img src="assets/img/stack/nodedotjs.svg" width="64" alt="Node.js" title="Node.js" />
+  <img src="assets/img/stack/express.svg" width="64" alt="Express" title="Express" />
+  <img src="assets/img/stack/postgresql.svg" width="64" alt="PostgreSQL" title="PostgreSQL" />
+  <img src="assets/img/stack/sqlalchemy.svg" width="64" alt="SQLAlchemy" title="SQLAlchemy" />
+  <img src="assets/img/stack/redis.svg" width="64" alt="Redis" title="Redis" />
 </p>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mina-y-khalil&layout=compact&theme=midnight-purple&hide_border=true&title_color=9D95FF&langs_count=10&hide=objective-c,makefile,c%2B%2B,cmake,c" alt="Top Languages"/>
+**Payments & email**
+<p>
+  <img src="assets/img/stack/stripe.svg" width="64" alt="Stripe" title="Stripe" />
+  <img src="assets/img/stack/resend.svg" width="64" alt="Resend" title="Resend" />
 </p>
 
-## Connect
-
-<p align="center">
-  <a href="https://linkedin.com/in/mina-y-khalil" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://mina-y-khalil.github.io/mina-y-khalil/" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio-080075?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
-  </a>
-  <a href="mailto:mina.y.khalil90@gmail.com">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://github.com/mina-y-khalil" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
+**Infrastructure**
+<p>
+  <img src="assets/img/stack/vercel.svg" width="64" alt="Vercel" title="Vercel" />
+  <img src="assets/img/stack/cloudflare.svg" width="64" alt="Cloudflare" title="Cloudflare" />
+  <img src="assets/img/stack/githubactions.svg" width="64" alt="GitHub Actions" title="GitHub Actions" />
+  <img src="assets/img/stack/docker.svg" width="64" alt="Docker" title="Docker" />
+  <img src="assets/img/stack/render.svg" width="64" alt="Render" title="Render" />
+  <img src="assets/img/stack/git.svg" width="64" alt="Git" title="Git" />
 </p>
+
+**AI tools**
+<p>
+  <img src="assets/img/stack/claude.svg" width="64" alt="Claude Code" title="Claude Code" />
+  <img src="assets/img/stack/githubcopilot.svg" width="64" alt="GitHub Copilot" title="GitHub Copilot" />
+  <img src="assets/img/stack/codex.svg" width="64" alt="OpenAI Codex" title="OpenAI Codex" />
+</p>
+
+**Design**
+<p>
+  <img src="assets/img/stack/figma.svg" width="64" alt="Figma" title="Figma" />
+  <img src="assets/img/stack/photoshop.svg" width="64" alt="Adobe Photoshop" title="Adobe Photoshop" />
+  <img src="assets/img/stack/illustrator.svg" width="64" alt="Adobe Illustrator" title="Adobe Illustrator" />
+</p>
+
+## 📊 GitHub activity
+
+<img src="assets/img/stats/year.svg" width="100%" alt="My contributions over the last year" />
+
+<p>
+  <img src="assets/img/stats/overview.svg" width="49%" alt="GitHub activity: total commits and streaks" />
+  <img src="assets/img/stats/languages.svg" width="49%" alt="Top languages across my repositories" />
+</p>
+
+<sub>Counted across all my repositories, private ones included, and redrawn daily by a GitHub Action in this repo.</sub>
+
+## 📁 Projects from App Academy (open source)
+
+| Project | What it is | Stack |
+|---|---|---|
+| [RedeemBooks](https://github.com/mina-y-khalil/redeembooks-accounting-app) | Accounting platform for vendors, invoices and payments. 🎓 My graduation project at App Academy, San Francisco | Flask · React · Redux · SQLAlchemy |
+| [Pintrix](https://github.com/mina-y-khalil/Pintrix---Fullstack) | Pinterest-style app for boards, pins, comments and favorites. 👥 Built as a group project at App Academy | Flask · React · Redux · SQLAlchemy |
+| [Windbnb](https://github.com/mina-y-khalil/Windbnb---Fullstack) | Airbnb-style booking app with listings and reviews. 🧑‍💻 My individual project at App Academy | Express · React · Redux · SQLite |
+
+## 🎓 Background
+
+- **12+ years in accounting and data:** internal audit, accounting management, and now data pipelines and reporting at Northgate Environmental Management
+- 🏆 **2025 Recognition Award**, Northgate Environmental Management
+- **App Academy** (Full-Stack Software Engineering) · Bachelor's in Accounting · Postgraduate Diploma in Global Business
+- **Recent courses:** [Python Django](https://www.udemy.com/certificate/UC-9fe43fd0-a282-452e-9a7f-df941b34c28b/) · [Agentic Engineering Using Claude Code](https://www.udemy.com/certificate/UC-f18f0857-859e-49e2-abff-c0d6afa0c2af/) · [Relational Databases](https://www.linkedin.com/learning/certificates/772bdb972e5dd96a94d4b021f2aff72c5d62f0afe993cdb58d86ec30631cfd88) · [Google IT Support](https://www.coursera.org/account/accomplishments/specialization/certificate/A8TUJDFZGXNX)
+
+---
+
+<p align="center"><sub>Open to software engineering roles and collaborations. <a href="mailto:mina.y.khalil90@gmail.com">Say hi</a>.</sub></p>

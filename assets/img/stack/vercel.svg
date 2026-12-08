@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Vercel">
+  <title>Vercel</title>
+  <rect x="1" y="1" width="86" height="86" rx="18" fill="#16163a" stroke="#2d2a6e" stroke-width="2"/>
+  <svg x="25" y="14" width="38" height="38" viewBox="0 0 24 24"><path fill="#ffffff" d="m12 1.608 12 20.784H0Z"/></svg>
+  <text x="44" y="76" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#c9c7ef">Vercel</text>
+</svg>

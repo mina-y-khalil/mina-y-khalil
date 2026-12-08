@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Resend">
+  <title>Resend</title>
+  <rect x="1" y="1" width="86" height="86" rx="18" fill="#16163a" stroke="#2d2a6e" stroke-width="2"/>
+  <svg x="25" y="14" width="38" height="38" viewBox="0 0 24 24"><path fill="#ffffff" d="M14.679 0c4.648 0 7.413 2.765 7.413 6.434s-2.765 6.434-7.413 6.434H12.33L24 24h-8.245l-8.88-8.44c-.636-.588-.93-1.273-.93-1.86 0-.831.587-1.565 1.713-1.883l4.574-1.224c1.737-.465 2.936-1.81 2.936-3.572 0-2.153-1.761-3.4-3.939-3.4H0V0z"/></svg>
+  <text x="44" y="76" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#c9c7ef">Resend</text>
+</svg>

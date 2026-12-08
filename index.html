@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- keep the images (the profile photo above all) out of Google Images and out of AI image training; the page itself stays in search -->
   <meta name="robots" content="noimageindex, noai, noimageai" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Mina Khalil — Full-Stack Software Engineer</title>
   <meta name="description" content="Portfolio of Mina Khalil — Full-Stack Software Engineer building with Next.js, React, TypeScript, Node.js, Flask and Python: scalable, bilingual web applications." />
   <meta name="keywords" content="Mina Khalil, Full-Stack, Software Engineer, Next.js, React, TypeScript, Node.js, Express, Redux, Flask, SQLAlchemy, PostgreSQL, Python Developer, Portfolio" />
@@ -35,6 +36,17 @@
 
   <!-- Bootstrap Icons (CDN) -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Light / dark mode: set before the page paints, so it never flashes the other theme.
+       A saved choice wins; otherwise the visitor's system setting decides. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 
   <!-- Lottie Player (CDN) -->
   <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js"></script>
@@ -877,6 +889,164 @@
       .hero-title { font-size: clamp(2rem,8vw,3rem); }
       .award-content { flex-direction: column; gap: 16px; }
     }
+
+    /* ================================================================
+       Hero stack chips + GitHub numbers, and the year-at-a-glance grid in About (2026-12-07) — the numbers
+       come from assets/data/github-stats.json, which the «GitHub stats» workflow redraws every day
+       ────────────────────────────────────────── */
+    .hero-chips {
+      list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin: -16px auto 36px; max-width: 640px;
+      opacity: 0; animation: fadeUp .8s var(--ease-out) .75s forwards;
+    }
+    .hero-chips li {
+      padding: 6px 16px; border-radius: 50px; font-family: var(--font-display); font-size: 0.8rem; font-weight: 600;
+      color: var(--text-primary); background: rgba(157,149,255,0.10); border: 1px solid rgba(157,149,255,0.35);
+    }
+    .hero-stats {
+      display: flex; justify-content: center; flex-wrap: wrap; margin-top: 44px;
+      opacity: 0; animation: fadeUp .8s var(--ease-out) .95s forwards;
+    }
+    .hero-stat { display: flex; flex-direction: column; align-items: center; padding: 0 32px; }
+    .hero-stat + .hero-stat { border-left: 1px solid rgba(157,149,255,0.2); }
+    .hero-stat strong {
+      font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.1;
+      color: #fff; font-variant-numeric: tabular-nums;
+    }
+    .hero-stat > span { font-size: 0.78rem; letter-spacing: 0.5px; color: var(--text-secondary); margin-top: 4px; }
+    @media (max-width: 600px) {
+      .hero-stat { padding: 0 14px; }
+      .hero-stat > span { font-size: 0.7rem; }
+    }
+
+    .activity-card {
+      margin-top: 64px; padding: 24px 24px 18px; border-radius: 16px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      --l0: rgba(157,149,255,0.08); --l1: #3b3494; --l2: #5a52d6; --l3: #8a83ff; --l4: #c4bfff;
+    }
+    .activity-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .activity-head h3 { font-size: 1.05rem; color: var(--accent); }
+    .activity-head a { font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+    .activity-scroll { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+    .activity-grid {
+      --cell: 12px; display: grid; gap: 3px; width: max-content; margin: 0 auto;
+      grid-template-rows: 14px repeat(7, var(--cell));
+      font-size: 0.7rem; color: var(--text-secondary);
+    }
+    .activity-grid .m { white-space: nowrap; line-height: 14px; }
+    .activity-grid .d { line-height: var(--cell); padding-right: 6px; text-align: right; }
+    .activity-grid .c {
+      width: var(--cell); height: var(--cell); border-radius: 3px; background: var(--l0);
+      opacity: 0; transform: scale(0.6); transition: opacity .45s ease, transform .45s var(--ease-out);
+      transition-delay: calc(var(--w) * 18ms);
+    }
+    .activity-card.play .activity-grid .c { opacity: 1; transform: none; }
+    .activity-grid .l1, .activity-scale .l1 { background: var(--l1); }
+    .activity-grid .l2, .activity-scale .l2 { background: var(--l2); }
+    .activity-grid .l3, .activity-scale .l3 { background: var(--l3); }
+    .activity-grid .l4, .activity-scale .l4 { background: var(--l4); }
+    .activity-scale .l0 { background: var(--l0); }
+    .activity-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 0.75rem; color: var(--text-muted); }
+    .activity-scale { display: inline-flex; align-items: center; gap: 3px; }
+    .activity-scale i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-chips, .hero-stats { animation: none; opacity: 1; }
+      .activity-grid .c { transition: none; opacity: 1; transform: none; }
+    }
+    @media print { .hero-chips, .hero-stats, .activity-card { display: none !important; } }
+
+    /* ================================================================
+       Light / dark mode (2026-12-07): dark stays the site's own look; a round button at the top right switches,
+       and the choice is remembered. Screen only — the printed page and the resume PDF keep their own colors.
+       ────────────────────────────────────────── */
+    .theme-toggle {
+      position: fixed; top: 16px; right: 16px; z-index: 1100;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(157,149,255,0.25); background: var(--bg-card);
+      color: var(--accent); font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25); transition: all var(--transition-base);
+    }
+    .theme-toggle:hover { transform: rotate(-15deg) scale(1.08); border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media print { .theme-toggle { display: none !important; } }
+
+    @media screen {
+      html[data-theme="light"] {
+        --bg-dark: #ffffff;
+        --bg-card: #f7f7fc;
+        --bg-light: #eef0f8;
+        --text-primary: #1a1a2e;
+        --text-secondary: #4a4a68;
+        --border-subtle: rgba(8, 0, 117, 0.10);
+        --accent: #3d35c9;
+        --accent-bright: #2d2aaa;
+        --accent-soft: rgba(61, 53, 201, 0.10);
+        --primary-glow: rgba(8, 0, 117, 0.14);
+        color-scheme: light;
+      }
+      html[data-theme="light"] .theme-toggle { background: #fff; border-color: rgba(8,0,117,0.15); box-shadow: 0 4px 16px rgba(8,0,117,0.12); }
+
+      /* Sidebar */
+      html[data-theme="light"] #sidebar { background: linear-gradient(180deg, #ffffff 0%, #f3f3fb 100%); }
+      html[data-theme="light"] .sidebar-name { color: var(--text-dark); }
+      html[data-theme="light"] .sidebar-actions button { border-color: rgba(8,0,117,0.18); background: rgba(8,0,117,0.04); }
+      html[data-theme="light"] .sidebar-actions button:hover { background: rgba(8,0,117,0.09); border-color: var(--accent); }
+      html[data-theme="light"] .sidebar-nav a:hover,
+      html[data-theme="light"] .sidebar-nav a.active { color: var(--primary); background: rgba(8,0,117,0.06); }
+      html[data-theme="light"] .sidebar-toggle { background: #fff; color: var(--primary); border-color: rgba(8,0,117,0.15); }
+      html[data-theme="light"] .sidebar-overlay { background: rgba(10,10,26,0.35); }
+
+      /* Hero */
+      html[data-theme="light"] #hero { background: linear-gradient(135deg, #e9e8ff 0%, #ffffff 60%, #f1f0ff 100%); }
+      html[data-theme="light"] #hero::before {
+        background-image:
+          linear-gradient(rgba(8,0,117,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(8,0,117,0.05) 1px, transparent 1px);
+      }
+      html[data-theme="light"] .hero-title { color: var(--text-dark); }
+      html[data-theme="light"] .btn-outline { color: var(--primary); border-color: rgba(8,0,117,0.25); }
+      html[data-theme="light"] .btn-outline:hover { color: var(--accent); border-color: var(--accent); }
+      html[data-theme="light"] .hero-chips li { color: var(--primary); background: rgba(8,0,117,0.05); border-color: rgba(8,0,117,0.18); }
+      html[data-theme="light"] .hero-stat strong { color: var(--text-dark); }
+      html[data-theme="light"] .hero-stat + .hero-stat { border-left-color: rgba(8,0,117,0.15); }
+      html[data-theme="light"] .activity-card { --l0: #ebeaf7; --l1: #c4bfff; --l2: #8a83ff; --l3: #5a52d6; --l4: #2d2aaa; }
+
+      /* Headings that were white on the dark background */
+      html[data-theme="light"] .about-text h3,
+      html[data-theme="light"] .info-item strong,
+      html[data-theme="light"] .resume-entry h4,
+      html[data-theme="light"] .modal-box h3,
+      html[data-theme="light"] .stack-head h3,
+      html[data-theme="light"] .stack-stat b { color: var(--text-dark); }
+      html[data-theme="light"] .resume-entry:hover,
+      html[data-theme="light"] .contact-card:hover { border-color: rgba(8,0,117,0.22); }
+
+      /* Navy bands keep light text */
+      html[data-theme="light"] .resume-summary h4 { color: #fff; }
+      html[data-theme="light"] .resume-summary p,
+      html[data-theme="light"] .summary-location,
+      html[data-theme="light"] .award-text p { color: #c9c7ef; }
+      html[data-theme="light"] .resume-summary .date { color: #b8b2ff; }
+      html[data-theme="light"] .resume-summary a { color: #fff; }
+
+      /* The contact form stays a dark terminal window, with its own light-on-dark colors */
+      html[data-theme="light"] .terminal-window { --accent: #9d95ff; --text-muted: #8b8bab; box-shadow: 0 12px 40px rgba(8,0,117,0.15); }
+
+      /* «Tech stack & story» pop-ups */
+      html[data-theme="light"] .stack-overlay { background: rgba(10,10,26,0.45); }
+      html[data-theme="light"] .stack-box { background: radial-gradient(120% 80% at 0% 0%, rgba(61,53,201,0.10), transparent 60%), #fff; border-color: rgba(8,0,117,0.14); }
+      html[data-theme="light"] .stack-x,
+      html[data-theme="light"] .stack-stat { background: rgba(8,0,117,0.04); }
+      html[data-theme="light"] .stack-x:hover { background: rgba(8,0,117,0.09); }
+      html[data-theme="light"] .stack-chip { background: #f7f7fc; }
+      html[data-theme="light"] .stack-chip .ico { box-shadow: 0 0 0 1px rgba(8,0,117,0.08); }
+      html[data-theme="light"] .stack-head img { box-shadow: 0 0 0 1px rgba(8,0,117,0.10); }
+
+      /* Preloader (its text is styled inline) */
+      html[data-theme="light"] #preloader p:first-of-type { color: var(--primary) !important; }
+      html[data-theme="light"] #preloader p:last-of-type { color: var(--text-muted) !important; }
+    }
   </style>
 </head>
 
@@ -927,6 +1097,11 @@
   <!-- ────────────────────────────────────────────────
        MOBILE TOGGLE BUTTON
        ──────────────────────────────────────────────── -->
+  <!-- Light / dark mode switch -->
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+    <i class="bi bi-sun"></i>
+  </button>
+
   <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
     <i class="bi bi-list"></i>
   </button>
@@ -1088,9 +1263,19 @@
         <div class="hero-typed-wrap">
           I'm <span id="typed-output"></span><span class="typed-cursor">|</span>
         </div>
+        <ul class="hero-chips" aria-label="Main stack">
+          <li>Python</li><li>TypeScript</li><li>Next.js</li><li>Django</li><li>React</li><li>Node.js</li>
+        </ul>
         <div class="hero-cta">
           <a href="#portfolio" class="btn btn-primary"><i class="bi bi-images"></i> View Projects</a>
           <a href="#contact" class="btn btn-outline"><i class="bi bi-envelope"></i> Get in Touch</a>
+        </div>
+        <!-- numbers from assets/data/github-stats.json (redrawn daily by the «GitHub stats» workflow); the ones
+             written here are the fallback if that file can't load -->
+        <div class="hero-stats">
+          <div class="hero-stat"><strong data-count="commits">5,147</strong><span>commits on GitHub</span></div>
+          <div class="hero-stat"><strong data-count="activeDaysThisYear">219</strong><span>active days in <span data-stat="year">2026</span></span></div>
+          <div class="hero-stat"><strong data-count="years" data-suffix="+">12+</strong><span>years in finance &amp; data</span></div>
         </div>
       </div>
     </section>
@@ -1132,6 +1317,21 @@
             </div>
           </div>
         </div>
+
+        <!-- The year at a glance — drawn from assets/data/github-stats.json; stays hidden if that file can't load -->
+        <div class="activity-card" id="activityCard" hidden>
+          <div class="activity-head">
+            <h3><span id="activityTotal"></span> contributions in the last year</h3>
+            <a href="https://github.com/mina-y-khalil" target="_blank" rel="noopener">GitHub <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+          <div class="activity-scroll" id="activityScroll">
+            <div class="activity-grid" id="activityGrid" role="img"></div>
+          </div>
+          <div class="activity-foot">
+            <span>Private work included · updated daily</span>
+            <span class="activity-scale" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1163,47 +1363,47 @@
         <div class="tech-grid" data-aos="fade-up" data-aos-delay="100">
           <!-- Languages -->
           <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-          <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
           <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+          <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
           <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
           <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
           <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-          <!-- Back-end -->
-          <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
-          <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
-          <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
-          <img src="https://img.shields.io/badge/EJS-303030?style=for-the-badge&logo=ejs&logoColor=white" alt="EJS" />
-          <!-- Front-end -->
+          <!-- Frontend -->
           <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
           <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-          <img src="https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux&logoColor=white" alt="Redux" />
-          <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
           <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+          <img src="https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux&logoColor=white" alt="Redux" />
           <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap" />
           <img src="https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white" alt="jQuery" />
-          <!-- Data -->
+          <img src="https://img.shields.io/badge/EJS-303030?style=for-the-badge&logo=ejs&logoColor=white" alt="EJS" />
+          <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
+          <!-- Backend & data -->
+          <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+          <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
+          <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
+          <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
           <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-          <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+          <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
           <img src="https://img.shields.io/badge/SQLAlchemy-646464?style=for-the-badge&logo=sqlalchemy&logoColor=red" alt="SQLAlchemy" />
+          <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
           <img src="https://img.shields.io/badge/Sequelize-3E76A2?style=for-the-badge&logo=sequelize&logoColor=white" alt="Sequelize" />
-          <!-- DevOps & tools -->
-          <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-          <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-          <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-          <img src="https://img.shields.io/badge/Render-00979D?style=for-the-badge&logo=render&logoColor=white" alt="Render" />
+          <!-- Infrastructure & tools -->
           <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
           <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare" />
-          <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
-          <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
+          <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+          <img src="https://img.shields.io/badge/Render-00979D?style=for-the-badge&logo=render&logoColor=white" alt="Render" />
+          <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+          <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
           <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm" />
+          <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
+          <!-- AI-assisted development -->
+          <img src="https://img.shields.io/badge/Claude_Code-191919?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Code" />
+          <img src="https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white" alt="GitHub Copilot" />
+          <img src="https://img.shields.io/badge/OpenAI_Codex-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI Codex" />
           <!-- Design -->
           <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" />
           <img src="https://img.shields.io/badge/Adobe%20Photoshop-31A8FF?style=for-the-badge&logo=adobephotoshop&logoColor=white" alt="Photoshop" />
           <img src="https://img.shields.io/badge/Adobe%20Illustrator-FF9A00?style=for-the-badge&logo=adobeillustrator&logoColor=white" alt="Illustrator" />
-          <!-- AI-assisted dev -->
-          <img src="https://img.shields.io/badge/Claude_Code-191919?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Code" />
-          <img src="https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white" alt="GitHub Copilot" />
-          <img src="https://img.shields.io/badge/OpenAI_Codex-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI Codex" />
         </div>
       </div>
     </section>
@@ -1338,6 +1538,12 @@
               <i class="bi bi-chevron-down accordion-arrow"></i>
             </button>
             <div class="accordion-body">
+              <div class="resume-entry">
+                <h4>Python Django</h4>
+                <div class="date">Dec 2026</div>
+                <div class="location">Udemy</div>
+                <ul><li><a href="https://www.udemy.com/certificate/UC-9fe43fd0-a282-452e-9a7f-df941b34c28b/" target="_blank" rel="noopener" class="credential-link">View Credential</a></li></ul>
+              </div>
               <div class="resume-entry">
                 <h4>Agentic Engineering Using Claude Code</h4>
                 <div class="date">Apr 2026</div>
@@ -1540,6 +1746,117 @@
   <script>
     (function () {
       'use strict';
+
+      /* Light / dark mode switch — the head script already set the starting theme */
+      var themeToggle = document.getElementById('themeToggle');
+      var rootEl = document.documentElement;
+      function showTheme(t) {
+        var next = t === 'light' ? 'dark' : 'light';
+        themeToggle.querySelector('i').className = t === 'light' ? 'bi bi-moon-stars' : 'bi bi-sun';
+        themeToggle.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+        themeToggle.title = 'Switch to ' + next + ' mode';
+      }
+      function setTheme(t, save) {
+        rootEl.setAttribute('data-theme', t);
+        showTheme(t);
+        if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
+      }
+      showTheme(rootEl.getAttribute('data-theme'));
+      themeToggle.addEventListener('click', function () {
+        setTheme(rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+      });
+      // with no saved choice, follow the system setting when it changes
+      if (window.matchMedia) {
+        var mq = matchMedia('(prefers-color-scheme: light)');
+        var onSystem = function (e) {
+          var saved = null;
+          try { saved = localStorage.getItem('theme'); } catch (err) {}
+          if (!saved) setTheme(e.matches ? 'light' : 'dark', false);
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSystem); else if (mq.addListener) mq.addListener(onSystem);
+      }
+
+      /* GitHub numbers + the year-at-a-glance grid, from the file the «GitHub stats» workflow redraws daily.
+         If the file can't load, the hero keeps the numbers written in the page and the grid stays hidden. */
+      var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var statEls = document.querySelectorAll('.hero-stat [data-count]');
+      statEls.forEach(function (el) {
+        el.dataset.target = String(parseInt(el.textContent.replace(/[^0-9]/g, ''), 10) || 0);
+      });
+      function fmtNum(n, el) { return n.toLocaleString('en-US') + (el.dataset.suffix || ''); }
+      var counted = false;
+      function countUp() {
+        counted = true;
+        statEls.forEach(function (el) {
+          var target = +el.dataset.target;
+          if (reduceMotion) { el.textContent = fmtNum(target, el); return; }
+          var t0 = null, dur = 1400;
+          (function step(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.max(0, Math.min(1, (t - t0) / dur)), eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmtNum(Math.round(target * eased), el);
+            if (p < 1) requestAnimationFrame(step);
+          })(performance.now());
+          // if frames are paused (a background tab), still land on the real number
+          setTimeout(function () { el.textContent = fmtNum(+el.dataset.target, el); }, dur + 150);
+        });
+      }
+      // the stats fade in ~1s after the page shows; count while they appear
+      window.addEventListener('load', function () { setTimeout(countUp, 900); });
+
+      function drawActivity(data) {
+        var card = document.getElementById('activityCard');
+        var grid = document.getElementById('activityGrid');
+        var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        var first = Date.parse(data.firstDay + 'T00:00:00Z');
+        var html = '', lastMonth = -1;
+        grid.style.gridTemplateColumns = '28px repeat(' + data.weeks.length + ', var(--cell))';
+        [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].forEach(function (d) {
+          html += '<span class="d" style="grid-area:' + (d[0] + 2) + ' / 1">' + d[1] + '</span>';
+        });
+        data.weeks.forEach(function (week, wi) {
+          var m = new Date(first + wi * 7 * 86400000).getUTCMonth();
+          if (m !== lastMonth && wi < data.weeks.length - 2) {
+            html += '<span class="m" style="grid-area:1 / ' + (wi + 2) + ' / 2 / span 3">' + MONTHS[m] + '</span>';
+            lastMonth = m;
+          }
+          week.forEach(function (day, di) {
+            var date = new Date(first + (wi * 7 + di) * 86400000);
+            var label = day[0] + (day[0] === 1 ? ' contribution' : ' contributions') + ' on ' +
+              DAYS[date.getUTCDay()] + ', ' + MONTHS[date.getUTCMonth()] + ' ' + date.getUTCDate();
+            html += '<i class="c' + (day[1] ? ' l' + day[1] : '') + '" style="grid-area:' + (di + 2) + ' / ' + (wi + 2) + ';--w:' + wi + '" title="' + label + '"></i>';
+          });
+        });
+        grid.innerHTML = html;
+        grid.setAttribute('aria-label', data.yearTotal.toLocaleString('en-US') + ' contributions in the last year, ' +
+          data.activeDaysThisYear + ' active days in ' + data.year);
+        document.getElementById('activityTotal').textContent = data.yearTotal.toLocaleString('en-US');
+        card.hidden = false;
+        // on a narrow screen the grid scrolls sideways: start at the most recent weeks
+        var scroller = document.getElementById('activityScroll');
+        scroller.scrollLeft = scroller.scrollWidth;
+        if ('IntersectionObserver' in window && !reduceMotion) {
+          var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { card.classList.add('play'); io.disconnect(); }
+          }, { threshold: 0.3 });
+          io.observe(card);
+        } else { card.classList.add('play'); }
+      }
+
+      fetch('assets/data/github-stats.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          statEls.forEach(function (el) {
+            var v = data[el.dataset.count];
+            if (typeof v !== 'number') return;
+            el.dataset.target = String(v);
+            if (counted) el.textContent = fmtNum(v, el);
+          });
+          document.querySelectorAll('[data-stat="year"]').forEach(function (el) { el.textContent = data.year; });
+          drawActivity(data);
+        })
+        .catch(function () { /* keep the written numbers; no grid */ });
 
       /* Preloader */
       window.addEventListener('load', function () {

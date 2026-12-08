@@ -1,0 +1,58 @@
+# Once a day, redraws the README's GitHub stats cards (assets/img/stats/*.svg) from GitHub's own API and commits
+# them, so the README shows files from this repo instead of an outside stats service that can fail to load.
+# The website draws the same numbers from assets/data/github-stats.json.
+name: GitHub stats
+
+on:
+  schedule:
+    - cron: '17 6 * * *'   # every day, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: github-stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # STATS_TOKEN (optional repo secret): a read-only token of the owner, so private work counts too.
+      # Without it the cards still draw, from public data.
+      - name: Draw the cards
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/github-stats.mjs
+
+      - name: Commit them if they changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/stats assets/data
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "GitHub stats cards updated [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # a push made with the workflow token doesn't always start a Pages build on its own
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        run: >
+          curl -fsS -X POST
+          -H "Authorization: Bearer ${{ github.token }}"
+          -H "Accept: application/vnd.github+json"
+          "https://api.github.com/repos/${{ github.repository }}/pages/builds"
+          || echo "Pages build request skipped (the site deploys on the next push)"
