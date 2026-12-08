@@ -110,23 +110,6 @@ Weekly splits with rotating workouts, 870+ exercise photos, a built-in rest time
 
 <sub>Counted across all my repositories, private ones included, and redrawn daily by a GitHub Action in this repo.</sub>
 
-## 💼 Client websites
-
-<table>
-<tr>
-<td width="104" align="center"><a href="https://www.evolvegenomix.com/"><img src="assets/img/readme-projects/evolve-genomix.svg" width="88" alt="Evolve Genomix logo" /></a></td>
-<td><b><a href="https://www.evolvegenomix.com/">Evolve Genomix</a></b>: a biotech company website<br />
-Responsive design and content architecture for genomic technologies.<br />
-<code>WordPress</code> <code>Custom development</code></td>
-</tr>
-<tr>
-<td width="104" align="center"><a href="https://jrmymed.com/"><img src="assets/img/readme-projects/jrmy.svg" width="88" alt="JRMY Medical Transportation logo" /></a></td>
-<td><b><a href="https://jrmymed.com/">JRMY Medical Transportation</a></b>: a medical transportation website<br />
-Online booking and service scheduling for patients and families.<br />
-<code>WordPress</code> <code>Custom development</code></td>
-</tr>
-</table>
-
 ## 📁 Projects from App Academy (open source)
 
 <table>
