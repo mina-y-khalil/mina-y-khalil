@@ -110,7 +110,7 @@ Weekly splits with rotating workouts, 870+ exercise photos, a built-in rest time
 
 <sub>Counted across all my repositories, private ones included, and redrawn daily by a GitHub Action in this repo.</sub>
 
-## 📁 Projects from App Academy (open source)
+## 📁 Projects from App Academy, San Francisco (open source)
 
 <table>
 <tr>
