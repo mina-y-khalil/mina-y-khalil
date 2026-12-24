@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="495" height="210" viewBox="0 0 495 210" role="img" aria-label="Top languages: TypeScript 62.9%, C# 14.8%, Python 13.5%, JavaScript 4.8%, Swift 0.9%">
-  <title>Top languages: TypeScript 62.9%, C# 14.8%, Python 13.5%, JavaScript 4.8%, Swift 0.9%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="210" viewBox="0 0 495 210" role="img" aria-label="Top languages: TypeScript 63.9%, C# 14.3%, Python 13.1%, JavaScript 4.8%, Swift 0.9%">
+  <title>Top languages: TypeScript 63.9%, C# 14.3%, Python 13.1%, JavaScript 4.8%, Swift 0.9%</title>
   <style>
     text { font-family: 'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif; }
     .in { animation: in .7s cubic-bezier(.16,1,.3,1) both; }
@@ -12,11 +12,11 @@
   <rect x=".5" y=".5" width="494" height="209" rx="16" fill="url(#bg)" stroke="#2d2a6e"/>
   <text x="24" y="38" font-size="17" font-weight="700" fill="#9d95ff">Top languages</text>
   <clipPath id="bar"><rect x="24" y="56" width="447" height="10" rx="5"/></clipPath>
-  <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="56" width="281.04" height="10" fill="#3178c6"/><rect x="305.04" y="56" width="66.19" height="10" fill="#7355dd"/><rect x="371.23" y="56" width="60.48" height="10" fill="#3572A5"/><rect x="431.72" y="56" width="21.34" height="10" fill="#f1e05a"/><rect x="453.06" y="56" width="4.20" height="10" fill="#F05138"/></g></g>
-  <g class="in" style="animation-delay:0.3s"><circle cx="29" cy="92" r="5" fill="#3178c6"/><text x="42" y="96" font-size="13" fill="#e8e8f0">TypeScript</text><text x="229" y="96" text-anchor="end" font-size="13" fill="#a0a0c0">62.9%</text></g>
-  <g class="in" style="animation-delay:0.36s"><circle cx="259" cy="92" r="5" fill="#7355dd"/><text x="272" y="96" font-size="13" fill="#e8e8f0">C#</text><text x="459" y="96" text-anchor="end" font-size="13" fill="#a0a0c0">14.8%</text></g>
-  <g class="in" style="animation-delay:0.42s"><circle cx="29" cy="116" r="5" fill="#3572A5"/><text x="42" y="120" font-size="13" fill="#e8e8f0">Python</text><text x="229" y="120" text-anchor="end" font-size="13" fill="#a0a0c0">13.5%</text></g>
+  <g clip-path="url(#bar)"><g class="grow"><rect x="24.00" y="56" width="285.78" height="10" fill="#3178c6"/><rect x="309.78" y="56" width="63.89" height="10" fill="#7355dd"/><rect x="373.67" y="56" width="58.44" height="10" fill="#3572A5"/><rect x="432.10" y="56" width="21.58" height="10" fill="#f1e05a"/><rect x="453.68" y="56" width="4.05" height="10" fill="#F05138"/></g></g>
+  <g class="in" style="animation-delay:0.3s"><circle cx="29" cy="92" r="5" fill="#3178c6"/><text x="42" y="96" font-size="13" fill="#e8e8f0">TypeScript</text><text x="229" y="96" text-anchor="end" font-size="13" fill="#a0a0c0">63.9%</text></g>
+  <g class="in" style="animation-delay:0.36s"><circle cx="259" cy="92" r="5" fill="#7355dd"/><text x="272" y="96" font-size="13" fill="#e8e8f0">C#</text><text x="459" y="96" text-anchor="end" font-size="13" fill="#a0a0c0">14.3%</text></g>
+  <g class="in" style="animation-delay:0.42s"><circle cx="29" cy="116" r="5" fill="#3572A5"/><text x="42" y="120" font-size="13" fill="#e8e8f0">Python</text><text x="229" y="120" text-anchor="end" font-size="13" fill="#a0a0c0">13.1%</text></g>
   <g class="in" style="animation-delay:0.48s"><circle cx="259" cy="116" r="5" fill="#f1e05a"/><text x="272" y="120" font-size="13" fill="#e8e8f0">JavaScript</text><text x="459" y="120" text-anchor="end" font-size="13" fill="#a0a0c0">4.8%</text></g>
   <g class="in" style="animation-delay:0.54s"><circle cx="29" cy="140" r="5" fill="#F05138"/><text x="42" y="144" font-size="13" fill="#e8e8f0">Swift</text><text x="229" y="144" text-anchor="end" font-size="13" fill="#a0a0c0">0.9%</text></g>
-  <text x="471" y="196" text-anchor="end" font-size="10.5" fill="#6b6b8d">Updated Dec 23, 2026</text>
+  <text x="471" y="196" text-anchor="end" font-size="10.5" fill="#6b6b8d">Updated Dec 24, 2026</text>
 </svg>
